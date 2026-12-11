@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore tides, water levels and Goa’s traditional khazan sluice gates in an interactive GyaanMap Goa classroom simulator.">
+  <meta name="theme-color" content="#103c35">
+  <title>The Manos and the Bunds of Goa’s Khazans | GyaanMap Goa</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#simulator">Skip to the simulator</a>
+  <header class="site-header" id="top">
+    <div class="content header-inner">
+      <a href="#top" class="brand"><img src="mark.svg" alt="" width="42" height="42"><span>GyaanMap <strong>Goa</strong></span></a>
+      <nav aria-label="Page sections">
+        <a href="#simulator">Simulator</a>
+        <a href="#quiz">Quick quiz</a>
+        <a href="#field-notes">Field notes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="content hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Goa’s tidal landscapes</p>
+          <h1 id="page-title">The Manos and the Bunds<br class="desktop-break"> of Goa’s <em>Khazans</em></h1>
+          <p>Raise the tide, change the season, and see how a traditional Goan sluice gate guides water between a river and a khazan pond.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 410 255" fill="none">
+            <defs>
+              <pattern id="hero-grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M0 19V0h19" stroke="#d7ecb3" opacity=".10"/></pattern>
+              <mask id="hero-fade"><rect width="410" height="255" fill="url(#hero-fade-fill)"/></mask>
+              <linearGradient id="hero-fade-fill"><stop stop-color="white" stop-opacity=".05"/><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity=".48"/></linearGradient>
+            </defs>
+            <g mask="url(#hero-fade)">
+              <rect width="410" height="255" fill="url(#hero-grid)"/>
+              <circle cx="309" cy="73" r="29" fill="#d4b66d" fill-opacity=".19" stroke="#e4c67b" stroke-opacity=".65"/>
+              <path d="M0 154c71 17 94 8 152-19 56-26 67-30 100-14 43 21 54 21 89 4 29-14 48-10 69-1v131H0Z" fill="#4d8e75" fill-opacity=".25"/>
+              <path d="M0 156c71 17 94 8 152-19 56-26 67-30 100-14 43 21 54 21 89 4 29-14 48-10 69-1M0 169c77 18 103 4 153-18 50-23 68-29 103-13 45 21 60 19 93 5 25-10 47-9 61-3M0 181c81 18 109 1 156-18 50-20 66-23 101-9 44 18 64 18 101 2 26-12 43-6 52-1M0 196c89 15 116-3 161-19 48-17 67-18 99-7 45 15 69 15 104 1 24-9 35-8 46-3M0 210c91 12 120-8 170-22 42-12 62-11 94-1 46 14 69 7 107-6 18-6 29-8 39-6M0 225c88 7 124-10 175-23 37-9 57-8 90 0 44 11 71 3 110-10 20-6 27-6 35-7M0 241c89 4 128-15 181-25 37-7 53-6 86 1 38 8 70 0 110-14 13-4 24-7 33-9" stroke="#9cbf9b" stroke-opacity=".55"/>
+              <path d="M202 118V72h37v47m-29-3V86h21v31m-12-20v23m-27-48h57M201 82l-18 34m56-34 21 43" stroke="#d9d29e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M322 106q6-7 12 0 6-7 12 0m6 6q4-4 8 0 4-4 8 0" stroke="#d7ecb3" stroke-opacity=".6" stroke-linecap="round"/>
+              <path d="M152 57v18m-9-9h18m214 27v12m-6-6h12" stroke="#d7ecb3" stroke-opacity=".48"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="content simulator" aria-labelledby="sim-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Explore the khazan</p><h2 id="sim-title">Khazan simulator</h2></div>
+        <p>Drag the tide slider and watch the <i lang="kok-Latn">manos</i>.</p>
+      </div>
+      <noscript><p class="noscript">Turn on JavaScript to run the simulator and answer the quiz.</p></noscript>
+
+      <div class="workbench">
+        <div class="card cross-section">
+          <div class="card-heading">
+            <h3>Khazan cross-section</h3>
+            <span class="model-tag">Simplified model</span>
+          </div>
+
+          <figure class="diagram" aria-labelledby="cross-caption">
+            <div class="scene">
+              <svg id="landscape" class="landscape" viewBox="0 0 840 380" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#dfeee5"/><stop offset="1" stop-color="#f7efcd"/></linearGradient>
+                  <linearGradient id="river-blue" x2="0" y2="1"><stop stop-color="#70c8d1"/><stop offset="1" stop-color="#277b97"/></linearGradient>
+                  <linearGradient id="pond-green" x2="0" y2="1"><stop stop-color="#90d7bc"/><stop offset="1" stop-color="#33887c"/></linearGradient>
+                  <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#b87553"/><stop offset="1" stop-color="#83503e"/></linearGradient>
+                  <pattern id="soil-speckle" width="33" height="25" patternUnits="userSpaceOnUse">
+                    <path d="M2 7l5-1m11 13 4 1m4-18 3 2" fill="none" stroke="#fae3bb" stroke-width="1.5" opacity=".24"/>
+                    <circle cx="13" cy="12" r="1" fill="#6b392c" opacity=".34"/><circle cx="31" cy="20" r="1" fill="#6b392c" opacity=".34"/>
+                  </pattern>
+                  <pattern id="stones" width="34" height="17" patternUnits="userSpaceOnUse">
+                    <rect width="34" height="17" fill="#a96850"/><path d="M0 0h34M0 9h34M9 0v9m18-9v9M2 9v8m18-8v8" stroke="#dfa583" stroke-width="1.2" opacity=".77"/>
+                  </pattern>
+                  <clipPath id="river-mask"><path d="M0 155H397V312H353c-58 0-74 20-131 23-79 4-141-14-222-12Z"/></clipPath>
+                  <clipPath id="pond-mask"><path d="M408 156h372v66h-18c-13 0-27 6-35 21l-28 54c-14 27-37 35-65 36l-89-3c-41-2-63-18-85-18h-52Z"/></clipPath>
+                  <clipPath id="earth-mask"><path d="M0 322c81-2 143 17 222 12 57-3 73-23 131-23h107c22 0 44 16 85 18l89 3c28-1 51-9 65-36l28-54c8-15 22-22 35-22h78v160H0Z"/></clipPath>
+                  <clipPath id="bank-mask"><path d="M263 238c41-7 55-44 78-75 15-20 29-30 49-31h58c22 0 38 8 50 25 19 24 35 56 62 65 10 4 16 6 20 10h-88c-22 0-31 8-43 20h-99c-12-10-23-14-37-14Z"/></clipPath>
+                  <g id="rice-plant" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0 21C-1 12-4 7-9 4m9 17c0-11 2-18 5-21m-5 21c4-7 8-10 13-12M0 21C-4 15-8 13-13 12" stroke="#457244" stroke-width="2"/>
+                    <path d="M0 21c3-9 7-15 12-17" stroke="#7d9744" stroke-width="1.6"/>
+                  </g>
+                </defs>
+
+                <rect width="840" height="380" fill="url(#sky)"/>
+                <circle class="sun" cx="678" cy="66" r="26" fill="#f4d487" opacity=".78"/>
+                <g fill="#f9faf1" opacity=".78"><path d="M39 93h119c-7-8-17-10-27-8-8-16-33-18-43-7-15-6-34 2-38 8Z"/><path d="M523 59h107c-6-6-15-8-22-7-8-13-28-16-40-7-13-4-26 2-31 8Z"/></g>
+                <path d="M0 167c54-34 109-45 161-23 47 20 81 8 134-17 78-39 140-21 211 6 43 16 93-2 145-9 75-10 141 9 189 37v94H0Z" fill="#abbfa2"/>
+                <path d="M0 184c48-30 99-38 161-20 63 18 97 11 152-20 43-25 113-16 165 10 53 26 113 7 163-6 63-17 142 1 199 18v89H0Z" fill="#92af8b"/>
+                <path d="M0 183c67-8 93-3 129 2 37 5 63 5 99-6 26-8 52-1 75 11v65H0Zm525 8c28-12 70-11 94-7 48 8 83-4 125-12 36-7 66-7 96-2v85H525Z" fill="#cadaaf"/>
+
+                <g fill="#52795a">
+                  <path d="M8 188c-1-8 2-12 8-14 0-8 6-16 15-17 8-8 18-8 24-1 9-2 19 4 20 12 10-1 18 7 16 16-27 6-52 9-83 4Z"/>
+                  <path d="M67 188c-2-9 4-16 12-18 4-10 15-14 23-10 10-6 18-2 21 5 7-1 14 5 15 12 14 3 18 10 15 14Z"/>
+                </g>
+                <g stroke="#52795a" stroke-width="2" opacity=".8"><path d="M28 178l-3 23m17-22 2 22m17-22 5 21m28-18-4 21m24-23 4 27m12-24 8 19"/><path d="M44 186l-9 13m57-13 10 14m-39-16-10 14"/></g>
+                <path d="M589 217c73-10 121-18 172-16l79 5v39H589Z" fill="#9fba63"/>
+                <path d="M653 224c70-8 115-12 187-3v33H653Z" fill="#bdd080"/>
+                <path d="M706 237c47-6 91-7 134-6m-120 9c41-4 80-4 120-3" fill="none" stroke="#86a15d" stroke-width="2" opacity=".7"/>
+                <g>
+                  <use href="#rice-plant" x="752" y="204"/><use href="#rice-plant" x="774" y="200"/>
+                  <use href="#rice-plant" x="797" y="203"/><use href="#rice-plant" x="821" y="204"/><use href="#rice-plant" x="839" y="205"/>
+                  <use href="#rice-plant" transform="translate(724 208) scale(.68)"/><use href="#rice-plant" transform="translate(706 208) scale(.62)"/>
+                </g>
+
+                <g class="rain" id="rain" fill="none" stroke="#397b84" stroke-width="1.5" stroke-linecap="round">
+                  <path d="m36 123-5 12m45-17-5 12m47-9-5 12m42-9-5 12m43 1-5 12m39-21-5 12m32-36-5 12m43-19-5 12m264 8-5 12m40-16-5 12m50-39-5 12m42-5-5 12m56 8-5 12m45-39-5 12m58 16-5 12m43-32-5 12m45-8-5 12"/>
+                  <path d="m17 145-5 12m64-7-5 12m97-4-5 12m67-8-5 12m24-20-5 12m40 1-5 12m288-22-5 12m46-27-5 12m48 1-5 12m68-46-5 12m58 17-5 12m47-29-5 12m46 6-5 12"/>
+                </g>
+
+                <path d="M0 322c81-2 143 17 222 12 57-3 73-23 131-23h107c22 0 44 16 85 18l89 3c28-1 51-9 65-36l28-54c8-15 22-22 35-22h78v160H0Z" fill="url(#earth)"/>
+                <g clip-path="url(#earth-mask)">
+                  <path d="M0 338c82-5 160 22 243 12 57-7 97-20 160-22 56-1 109 24 190 22 67-2 94-20 120-57 34-48 69-45 138-43v134H0Z" fill="#935b46"/>
+                  <path d="M0 360c99-2 154 16 237 8 74-6 128-20 177-18 58 3 116 25 176 23 73-2 120-26 148-55 28-29 70-35 105-33v95H0Z" fill="#7f503f" opacity=".72"/>
+                  <rect y="219" width="840" height="161" fill="url(#soil-speckle)"/>
+                </g>
+                <path d="M695 307l32-65c8-15 22-22 35-22h78" fill="none" stroke="#64834a" stroke-width="5"/>
+
+                <g clip-path="url(#river-mask)">
+                  <g class="water-level" id="river-water">
+                    <path d="M-12 1C21-5 40 5 66 0s47 4 72 0 45 4 72 0 44 5 72 0 55 4 80 0 44 4 72 0v196H-12Z" fill="url(#river-blue)"/>
+                    <path d="M-12 1C21-5 40 5 66 0s47 4 72 0 45 4 72 0 44 5 72 0 55 4 80 0 44 4 72 0" fill="none" stroke="#e9fcf5" stroke-width="2.6"/>
+                    <path d="M12 20h61m20 0h23m31 12h76m29 0h23m22-14h49M30 54h34m67 10h104m39-9h50m-156 42h97M38 85h66" fill="none" stroke="#d5f9ee" stroke-width="2" opacity=".48" stroke-linecap="round"/>
+                  </g>
+                </g>
+                <g clip-path="url(#pond-mask)">
+                  <g class="water-level" id="pond-water">
+                    <path d="M400 1c25-4 46 4 69 0s50 4 75 0 45 4 72 0 50 5 75 0 53 4 80 0v196H400Z" fill="url(#pond-green)"/>
+                    <path d="M400 1c25-4 46 4 69 0s50 4 75 0 45 4 72 0 50 5 75 0 53 4 80 0" fill="none" stroke="#e9fcf5" stroke-width="2.6"/>
+                    <path d="M469 25h60m18 0h24m36 16h63m24-21h39m-176 47h85m16-9h27M437 58h61m86 38h48" fill="none" stroke="#e3f9e6" stroke-width="2" opacity=".58" stroke-linecap="round"/>
+                  </g>
+                </g>
+
+                <path d="M263 238c41-7 55-44 78-75 15-20 29-30 49-31h58c22 0 38 8 50 25 19 24 35 56 62 65 10 4 16 6 20 10h-88c-22 0-31 8-43 20h-99c-12-10-23-14-37-14Z" fill="#ba7753"/>
+                <g clip-path="url(#bank-mask)">
+                  <path d="M266 241c52-10 75-63 99-77 24-14 65-11 94-8 27 3 49 45 74 64 18 14 46 19 56 19v16H266Z" fill="#a8654b" opacity=".64"/>
+                  <path d="M276 240c66-18 80-65 125-65h41c31 0 53 37 76 48 10 5 25 10 43 14M320 240c41-13 54-47 85-47h32c27 0 43 26 67 39" fill="none" stroke="#d99871" stroke-width="3" opacity=".49"/>
+                  <rect x="259" y="129" width="325" height="123" fill="url(#soil-speckle)"/>
+                </g>
+                <path d="M263 238c41-7 55-44 78-75 15-20 29-30 49-31h58c22 0 38 8 50 25 19 24 35 56 62 65" fill="none" stroke="#63834d" stroke-width="8" stroke-linecap="round"/>
+                <path d="M304 222l-3-9m13 1-1-12m20-9 0-10m37-44-1-10m20 3-1-10m64 8 3-9m10 14 5-7m28 30 7-6m20 35 8-2m7 21 7 1" stroke="#68864e" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+
+                <path d="M345 247h115l19 11H332Z" fill="url(#stones)" stroke="#714537" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M334 312h141l14-8H324Z" fill="url(#stones)" stroke="#714537" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M338 260h139v42H338Z" fill="#326669" opacity=".22"/>
+
+                <g id="gate-blade" class="gate-blade">
+                  <path d="M404 255h13v49h-13Z" fill="#9c5a32" stroke="#55362b" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M408 261v37m5-30v18" stroke="#e4aa68" stroke-width="1.3" opacity=".86"/>
+                </g>
+                <circle cx="410" cy="256" r="5.3" fill="#d6ad73" stroke="#664034" stroke-width="2"/>
+
+                <g id="flow-arrows" class="flow-arrows">
+                  <g id="flow-left" class="flow">
+                    <path d="M489 282H338m0 0 14-10m-14 10 14 10M326 282h-32m0 0 11-8m-11 8 11 8" fill="none" stroke="#224841" stroke-opacity=".9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M489 282H338m0 0 14-10m-14 10 14 10M326 282h-32m0 0 11-8m-11 8 11 8" fill="none" stroke="#ffe094" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="moving-flow" d="M482 282H361" fill="none" stroke="#fffbed" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="9 13"/>
+                  </g>
+                  <g id="flow-right" class="flow is-hidden">
+                    <path d="M322 282h152m0 0-14-10m14 10-14 10m27-10h32m0 0-11-8m11 8-11 8" fill="none" stroke="#224841" stroke-opacity=".9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M322 282h152m0 0-14-10m14 10-14 10m27-10h32m0 0-11-8m11 8-11 8" fill="none" stroke="#ffe094" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path class="moving-flow" d="M326 282h127" fill="none" stroke="#fffbed" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="9 13"/>
+                  </g>
+                </g>
+                <g fill="none" stroke-linecap="round">
+                  <path d="M130 112v30m285-61v36m234-8v43" stroke="#faf7e9" stroke-width="4"/>
+                  <path d="M130 112v30m285-61v36m234-8v43" stroke="#4e7766" stroke-width="1.6" stroke-dasharray="3 4"/>
+                  <path d="M414 328v-17l-3-12" stroke="#ffe3a6" stroke-width="1.8"/>
+                </g>
+              </svg>
+              <div class="scene-label river-label"><strong lang="kok-Latn">Nhoi</strong><span>Tidal river</span></div>
+              <div class="scene-label bank-label"><strong lang="kok-Latn">Bandh</strong><span>Embankment</span></div>
+              <div class="scene-label pond-label"><strong lang="kok-Latn">Poiem</strong><span>Inner pond</span></div>
+              <div class="scene-label gate-label"><strong lang="kok-Latn">Manos</strong><span>Sluice gate</span></div>
+            </div>
+            <figcaption id="cross-caption">
+              <span><i class="legend-swatch river-swatch"></i>River water</span>
+              <span><i class="legend-swatch pond-swatch"></i>Pond water</span>
+              <span><i class="legend-swatch flow-swatch"></i>Flow direction</span>
+              <span class="scale-note">Not to scale</span>
+            </figcaption>
+          </figure>
+
+          <div class="live-state" aria-live="polite" aria-atomic="true">
+            <span class="state-icon" id="state-icon" aria-hidden="true">←</span>
+            <div><p class="state-title" id="state-title">Poiem to nhoi</p><p id="state-explanation">The pond is higher. Its water pushes the gate open and drains towards the river.</p></div>
+            <span class="gate-status" id="gate-status">Gate open</span>
+          </div>
+        </div>
+
+        <aside class="card controls" aria-labelledby="controls-title">
+          <h3 id="controls-title">Change the conditions</h3>
+          <fieldset>
+            <legend>Season</legend>
+            <div class="segmented">
+              <label><input type="radio" name="season" value="monsoon" checked><span>Monsoon</span></label>
+              <label><input type="radio" name="season" value="dry"><span>Non-monsoon</span></label>
+            </div>
+          </fieldset>
+
+          <div class="tide-field">
+            <div class="control-label"><label for="tide">River tide level</label><output id="tide-reading" for="tide">Low</output></div>
+            <input id="tide" type="range" min="12" max="92" value="25" step="1" aria-describedby="level-note">
+            <div class="range-ends"><span>Low tide</span><span>High tide</span></div>
+            <div class="quick-controls">
+              <button type="button" id="low-tide">Set low tide</button>
+              <button type="button" id="high-tide">Set high tide</button>
+            </div>
+          </div>
+
+          <div class="gate-field">
+            <label for="gate-mode">Gate setting</label>
+            <select id="gate-mode" aria-describedby="mode-hint">
+              <option value="auto">Automatic drainage</option>
+              <option value="hold">Hold water</option>
+            </select>
+            <p id="mode-hint">The gate opens when the pond is higher than the river. Choose “Hold water” to keep it shut.</p>
+          </div>
+
+          <div class="level-summary" id="level-note">
+            <div><span><i class="legend-swatch river-swatch"></i> Nhoi</span><strong id="river-level">25</strong></div>
+            <div><span><i class="legend-swatch pond-swatch"></i> Poiem</span><strong id="pond-level">64</strong></div>
+            <p>Model levels on a 0–100 scale</p>
+          </div>
+
+          <div class="control-actions">
+            <button type="button" class="play" id="play-tide" aria-pressed="false"><span id="play-icon" aria-hidden="true">▶</span><span id="play-text">Play the tide</span></button>
+            <button type="button" class="reset" id="reset"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 1 1 2 6.2M4.5 5.5V11H10" stroke-linecap="round" stroke-linejoin="round"/></svg>Reset</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content learning" id="quiz" aria-labelledby="quiz-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Predict and check</p><h2 id="quiz-title">Quick quiz</h2></div>
+        <p>Try a prediction, then check it against the simulator.</p>
+      </div>
+      <div class="learning-grid">
+        <div class="card quiz-card" id="quiz-card">
+          <div class="quiz-top"><p id="quiz-progress" class="quiz-progress">Question 1 of 4</p><div id="quiz-steps" class="quiz-steps" aria-hidden="true"></div></div>
+          <h3 id="question-heading" tabindex="-1">When can the pond drain into the river?</h3>
+          <div id="quiz-options" class="quiz-options" role="group" aria-labelledby="question-heading"></div>
+          <p id="quiz-feedback" class="quiz-feedback" role="status"></p>
+          <div class="quiz-actions">
+            <button type="button" class="primary-button" id="quiz-next" hidden>Next question</button>
+            <button type="button" class="secondary-button" id="quiz-restart" hidden>Try again</button>
+          </div>
+        </div>
+        <aside class="card glossary" aria-labelledby="glossary-title">
+          <h3 id="glossary-title">Konkani field words</h3>
+          <dl>
+            <div><dt lang="kok-Latn">Nhoi</dt><dd>Tidal river on the outer side.</dd></div>
+            <div><dt lang="kok-Latn">Bandh</dt><dd>Raised bank that protects low-lying land.</dd></div>
+            <div><dt lang="kok-Latn">Poiem</dt><dd>Low pond on the inner side, near the gate.</dd></div>
+            <div><dt lang="kok-Latn">Manos</dt><dd>Sluice gate that controls water through the bank.</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content field-section" id="field-notes" aria-labelledby="field-title">
+      <div class="section-heading"><div><p class="eyebrow">Connect to Goa</p><h2 id="field-title">Field notes</h2></div></div>
+      <div class="card field-card">
+        <div class="field-grid">
+          <article>
+            <h3>What the model shows</h3>
+            <p><strong>Monsoon.</strong> In the drainage example, rain adds water to the poiem. When the pond is higher than the river, its water pushes the gate open and drains out. When the river rises above it, the gate shuts to hold tidal water back. “Hold water” demonstrates how shutting the passage retains water.</p>
+            <p><strong>Non-monsoon.</strong> Choose “Open by hand” to try a controlled exchange. Brackish water, a mix of fresh and salty water, can move in when the river is higher. Water can leave as the tide falls below the pond level. When the levels are nearly equal, the model shows no clear flow.</p>
+          </article>
+          <article>
+            <h3>What varies in the field</h3>
+            <p>A manos sits in an opening in the bandh. One moving board in the diagram represents the wooden shutters. In the field the number of shutters, the shape of the channel, and the ways people operate gates vary.</p>
+            <p>Researchers describe one-way drainage and also extra boards used in the monsoon to retain water for paddy. Fishing accounts from Goa describe controlled tidal exchange. People adjust the gates to suit the site, crops and fishing. The levels, tide timing and rain in this activity are illustrative. The simulation leaves out seepage, salinity changes and the full network of channels.</p>
+          </article>
+        </div>
+        <h3 class="source-heading">Sources</h3>
+        <ul class="sources">
+          <li><a href="https://irgu.unigoa.ac.in/drs/bitstream/handle/unigoa/5783/bartakke_a_2018.pdf?isAllowed=y&amp;sequence=1#page=34" target="_blank" rel="noopener">Goa University · A. Bartakke (2018), pp. 13–14</a><span>One-way drainage, monsoon water retention and post-monsoon use.</span></li>
+          <li><a href="https://fisheries.goa.gov.in/wp-content/uploads/2026/02/Goan-Fish-Trails-2023.pdf#page=63" target="_blank" rel="noopener">Directorate of Fisheries, Goa · <cite>Goan Fish Trails</cite> (2023), p. 63</a><span>Managed water exchange and the use of shutters for fishing.</span></li>
+          <li><a href="https://goawaterstories.livingwatersmuseum.org/stories/khazans-of-chorao-island" target="_blank" rel="noopener">Goa Water Stories · <cite>Khazans of Chorão Island</cite></a><span>Local terminology and an account of tidal exchange at Chorão.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="content footer-inner">
+      <div><a href="#top" class="brand"><img src="mark.svg" alt="" width="42" height="42"><span>GyaanMap <strong>Goa</strong></span></a><p>Based on <cite>The Manos and the Bunds of Goa’s Khazans</cite>.</p></div>
+      <div class="credits">
+        <p>© Russell De Souza Ph.D., Principal, Nirmala Institute of Education, Panaji-Goa.</p>
+        <p>Funding agency: Goa State Research Foundation (GSRF), Government of Goa.</p>
+        <p>Original materials and application code are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener" target="_blank">CC BY-NC 4.0</a>.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
