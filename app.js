@@ -79,11 +79,38 @@ function setTide(value) {
   renderMovement();
 }
 
+const manualControls = document.createElement("div");
+manualControls.className = "quick-controls";
+manualControls.style.marginTop = "8px";
+const manualOpen = document.createElement("button");
+const manualClose = document.createElement("button");
+manualOpen.type = manualClose.type = "button";
+manualOpen.textContent = "Open by hand";
+manualClose.textContent = "Close by hand";
+manualControls.append(manualOpen, manualClose);
+gateSelect.after(manualControls);
+function syncManualButtons() {
+  manualOpen.setAttribute("aria-pressed", String(state.gate === "manual"));
+  manualClose.setAttribute("aria-pressed", String(state.gate === "hold"));
+}
+function setManualGate(mode) {
+  if (state.season !== "dry") return;
+  state.gate = mode;
+  gateSelect.value = mode;
+  syncManualButtons();
+  renderMovement();
+}
+manualOpen.addEventListener("click", () => setManualGate("manual"));
+manualClose.addEventListener("click", () => setManualGate("hold"));
+
 function configureGate() {
   const season = SEASONS[state.season];
   gateSelect.replaceChildren(...season.gates.map(([value, label]) => new Option(label, value)));
   gateSelect.value = state.gate;
   byId("mode-hint").textContent = season.hint;
+  manualControls.hidden = state.season !== "dry";
+  manualControls.style.display = state.season === "dry" ? "flex" : "none";
+  syncManualButtons();
   landscape.classList.toggle("is-dry", state.season === "dry");
 }
 
@@ -113,7 +140,7 @@ function renderMovement() {
   stateIcon.textContent = copy.icon;
   stateTitle.textContent = copy.title;
   stateExplanation.textContent = text;
-  status.textContent = movement.open ? "Gate open" : "Gate shut";
+  status.textContent = movement.open ? (state.gate === "manual" ? "Manually open" : "Gate open") : "Gate shut";
   status.classList.toggle("closed", !movement.open);
   flowLeft.classList.toggle("is-hidden", movement.direction !== -1);
   flowRight.classList.toggle("is-hidden", movement.direction !== 1);
@@ -160,6 +187,7 @@ document.querySelectorAll('input[name="season"]').forEach((input) => {
 });
 gateSelect.addEventListener("change", () => {
   state.gate = gateSelect.value;
+  syncManualButtons();
   renderMovement();
 });
 playButton.addEventListener("click", () => setPlaying(!playing));
