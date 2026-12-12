@@ -24,12 +24,12 @@ const messages = {
     icon: "←",
     title: "Poiem to nhoi",
     text: "The pond is higher. Its water pushes the gate open and drains towards the river.",
-    manual: "The gate is held open and the pond is higher, so water drains towards the river.",
+    manual: "The gate is held open towards the nhoi and the pond is higher, so water drains towards the river.",
   },
   entering: {
     icon: "→",
     title: "Nhoi to poiem",
-    text: "The river is higher. Brackish water flows into the pond through the gate held open by hand.",
+    text: "The river is higher. Brackish water flows into the pond through the gate held open by hand towards the nhoi.",
   },
   blocked: {
     icon: "■",
@@ -145,8 +145,8 @@ function renderMovement() {
   flowLeft.classList.toggle("is-hidden", movement.direction !== -1);
   flowRight.classList.toggle("is-hidden", movement.direction !== 1);
 
-  // The manual setting holds the model board open in either flow direction.
-  const gateAngle = movement.open ? (state.gate === "manual" ? -63 : 57) : 0;
+  // Both automatic and manual opening swing the shutter towards the nhoi (left).
+  const gateAngle = movement.open ? (state.gate === "manual" ? 63 : 57) : 0;
   gateBlade.style.transform = `rotate(${gateAngle}deg)`;
 }
 
