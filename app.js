@@ -23,7 +23,7 @@ const messages = {
   draining: {
     icon: "←",
     title: "Poiem to nhoi",
-    text: "The pond is higher. Its water pushes the gate open and drains towards the river.",
+    text: "The pond is higher. Its water pushes the gate open towards the nhoi and drains towards the river.",
     manual: "The gate is held open towards the nhoi and the pond is higher, so water drains towards the river.",
   },
   entering: {
@@ -146,7 +146,7 @@ function renderMovement() {
   flowRight.classList.toggle("is-hidden", movement.direction !== 1);
 
   // Both automatic and manual opening swing the shutter towards the nhoi (left).
-  const gateAngle = movement.open ? (state.gate === "manual" ? 63 : 57) : 0;
+  const gateAngle = movement.open ? 63 : 0;
   gateBlade.style.transform = `rotate(${gateAngle}deg)`;
 }
 
