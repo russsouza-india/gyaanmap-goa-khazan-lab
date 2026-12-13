@@ -9,7 +9,22 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
-</head>
+<style>
+.phoneNav,.phoneBack,.quickArea{display:none}
+@media(max-width:850px){
+ body{-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+ button:not(.ferry-pin):not(.leaflet-marker-icon),input:not([type=checkbox]):not([type=radio]),select{min-height:44px;touch-action:manipulation}
+ input:not([type=range]),select{font-size:16px;max-width:100%}
+ .phoneNav{display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;background:#edf5f3}
+ .phoneNav button,.phoneBack{display:block;margin:0;border:0;border-radius:8px;padding:9px 10px;background:#12554d;color:#fff;font:600 15px system-ui;flex:1 1 auto;cursor:pointer}
+ .phoneBack{margin:12px auto}
+ #map{height:46vh;height:clamp(255px,46svh,420px);min-height:245px}
+ .leaflet-bar a{width:40px!important;height:40px!important;line-height:40px!important}
+ .leaflet-control-attribution{max-width:76vw}
+ #detail,#profile,#details,#detailContent{scroll-margin-top:10px}
+ input[type=range]{min-height:48px;touch-action:pan-y}.quick-controls{flex-wrap:wrap}.controls button{min-height:48px}@media(max-height:720px){.diagram{position:static!important}.controls :is(button,input,select):focus{scroll-margin-top:12px}}
+}
+</style></head>
 <body>
   <a class="skip" href="#simulator">Skip to the simulator</a>
   <header class="site-header" id="top">
@@ -303,5 +318,20 @@
       </div>
     </div>
   </footer>
-</body>
+<script>
+;(()=>{
+ const mobile=matchMedia('(max-width:850px)');
+ const jump=selector=>document.querySelector(selector)?.scrollIntoView({block:'start'});
+ const bar=document.createElement('nav');
+ bar.className='phoneNav';bar.setAttribute('aria-label','Quick links');
+ for(const [label,target] of [["Model", "#simulator"], ["Controls", ".controls"], ["Quiz", "#quiz"]]){
+   if(!document.querySelector(target))continue;
+   const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+   btn.onclick=()=>jump(target);bar.append(btn);
+ }
+ const anchor=document.querySelector('#simulator');
+ if(anchor)anchor.before(bar);
+ 
+})();
+</script></body>
 </html>
